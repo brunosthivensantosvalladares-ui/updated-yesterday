@@ -4269,7 +4269,7 @@ else:
         st.divider()
         
         # Caixa única unificada em azul destacada
-        st.info("✍️ **Logística:** Preencha **Início** ou **Fim**. **PCM:** Defina **Área** ou **Executor**. \n💡 **Dica de Horários:** Digite apenas os números (ex: 800, Salva como 08:00).")
+        st.info("✍️ **Logística:** Preencha **Início** ou **Fim**. **PCM:** Defina **Área** ou **Executor**.")
         
         df_a = carregar_tarefas_empresa(emp_id)
         hoje_input, amanha = datetime.now().date(), datetime.now().date() + timedelta(days=1)
