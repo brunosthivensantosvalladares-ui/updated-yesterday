@@ -806,12 +806,17 @@ def _campos_janela(chave, tipo, servico_padrao="", emp_id=None):
             else:
                 inicio = fim = periodo
     if tipo != "urgente":
-        _mostrar_ocupacao_box(emp_id, inicio, fim)
-    st.session_state.setdefault(f"{chave}_servico", servico_padrao)
-    servico = st.text_input("Serviço a executar", key=f"{chave}_servico",
-                            placeholder="Ex.: troca do para-brisa / revisão de 250 h")
-    obs = st.text_area("Observações técnicas", key=f"{chave}_obs",
-                       placeholder="Ex.: evitar perda de garantia, risco de quebra em campo...")
+        col_ocupacao, col_detalhes = st.columns([1, 1], gap="medium")
+        with col_ocupacao:
+            _mostrar_ocupacao_box(emp_id, inicio, fim)
+    else:
+        col_detalhes = st.container()
+    with col_detalhes:
+        st.session_state.setdefault(f"{chave}_servico", servico_padrao)
+        servico = st.text_input("Serviço a executar", key=f"{chave}_servico",
+                                placeholder="Ex.: troca do para-brisa / revisão de 250 h")
+        obs = st.text_area("Observações técnicas", key=f"{chave}_obs",
+                           placeholder="Ex.: evitar perda de garantia, risco de quebra em campo...")
     return {"risco": risco, "box": box, "inicio": inicio, "fim": fim, "descricao": servico.strip(),
             "observacoes": obs.strip()}
 
