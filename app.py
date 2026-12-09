@@ -2134,7 +2134,7 @@ section[data-testid="stSidebar"] > div:first-child {{
     height: 100vh !important;
 }}
 section[data-testid="stSidebar"] * {{
-    color: #F0EDE6 !important;
+    color: #EDE5D6 !important;
 }}
 
 section[data-testid="stSidebar"] div[data-testid="stVerticalBlock"] {{
@@ -2183,7 +2183,7 @@ section[data-testid="stSidebar"] hr {{
     padding: 0 !important;
     font-size: 0.82rem !important;
     line-height: 1.15 !important;
-    color: #F0EDE6 !important;
+    color: #EDE5D6 !important;
 }}
 
 section[data-testid="stSidebar"] button[kind="secondary"],
@@ -2214,8 +2214,8 @@ section[data-testid="stSidebar"] button[data-testid="stBaseButton-secondary"] di
     line-height: 1 !important;
     margin: 0 !important;
     padding: 0 !important;
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
+    color: #EDE5D6 !important;
+    -webkit-text-fill-color: #EDE5D6 !important;
     text-align: left !important;
     justify-content: flex-start !important;
 }}
@@ -2224,7 +2224,7 @@ section[data-testid="stSidebar"] button[kind="secondary"]:hover,
 section[data-testid="stSidebar"] button[data-testid="stBaseButton-secondary"]:hover,
 section[data-testid="stSidebar"] button[kind="primary"]:hover,
 section[data-testid="stSidebar"] button[data-testid="stBaseButton-primary"]:hover {{
-    background: rgba(0, 0, 0, 0.38) !important;
+    background: rgba(227, 198, 132, 0.12) !important;
     border-color: rgba(197, 160, 89, 0.55) !important;
     box-shadow: inset 0 0 0 1px rgba(197, 160, 89, 0.18), 0 2px 8px rgba(0, 0, 0, 0.22) !important;
 }}
@@ -2243,8 +2243,8 @@ section[data-testid="stSidebar"] div[data-testid="stButton"] button[kind="primar
     justify-content: flex-start !important;
     text-align: left !important;
     box-sizing: border-box !important;
-    background: rgba(197, 160, 89, 0.32) !important;
-    border-color: rgba(197, 160, 89, 0.6) !important;
+    background: #665035 !important;
+    border-color: transparent !important;
     font-weight: 700 !important;
 }}
 
@@ -2258,8 +2258,8 @@ section[data-testid="stSidebar"] button[data-testid="stBaseButton-primary"] div 
     line-height: 1 !important;
     margin: 0 !important;
     padding: 0 !important;
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
+    color: #EDE5D6 !important;
+    -webkit-text-fill-color: #EDE5D6 !important;
     text-align: left !important;
     justify-content: flex-start !important;
 }}
@@ -2271,6 +2271,23 @@ section[data-testid="stSidebar"] button:not([key^="nav_btn_"]) {{
     text-align: left !important;
     justify-content: flex-start !important;
 }}
+
+
+section[data-testid="stSidebar"] [class*="st-key-nav_btn_"] button[kind="primary"],
+section[data-testid="stSidebar"] [class*="st-key-sidebar_sub_nav_"] button[kind="primary"] {{
+    box-shadow: inset 3px 0 0 #E3C684 !important;
+}}
+section[data-testid="stSidebar"] button[kind="primary"] p {{
+    color: #F2D89F !important;
+    -webkit-text-fill-color: #F2D89F !important;
+}}
+section[data-testid="stSidebar"] button p::first-letter {{
+    color: #E3C684 !important;
+    -webkit-text-fill-color: #E3C684 !important;
+}}
+section[data-testid="stSidebar"] .sidebar-nav-title {{ color: #C8AE83 !important; }}
+section[data-testid="stSidebar"] .sidebar-chat-title {{ color: #E3C684 !important; }}
+section[data-testid="stSidebar"] .sidebar-meta-icon {{ color: #E3C684 !important; }}
 
 button:not(.arrow-btn), 
 button[kind="primary"]:not(.arrow-btn), 
@@ -3150,6 +3167,12 @@ else:
         qtd_logistica = contar_pendencias_logistica(engine, emp_id, st.session_state.get("perfil"))
         return int(qtd_atrasadas), int(qtd_chamados), int(qtd_preventivas), int(qtd_logistica)
 
+    def _rotulo_sidebar(rotulo):
+        # Apenas a apresentação muda; os identificadores de navegação permanecem intactos.
+        for antigo, novo in {"🚛": "⇄", "👥": "♙", "⚡": "ϟ", "📋": "▤", "✍": "✎", "📝": "▤", "📚": "▥", "🗎": "▤", "🗀": "▱", "🗩": "◇", "🗠": "▥", "🕮": "▣"}.items():
+            rotulo = rotulo.replace(antigo, novo)
+        return rotulo
+
     with st.sidebar:
         st.markdown(f"""
             <div style='text-align: center; margin-top: -1.2rem; padding: 0 0 2px 0;'>
@@ -3166,7 +3189,7 @@ else:
 
         for indice, opcao in enumerate(opcoes):
             st.button(
-                traduzir_nav(opcao),
+                _rotulo_sidebar(traduzir_nav(opcao)),
                 key=f"nav_btn_{indice}_{st.session_state.radio_key}",
                 type="primary" if opcao == st.session_state.opcao_selecionada else "secondary",
                 use_container_width=True,
@@ -3183,22 +3206,22 @@ else:
                 ]
                 for so_label, so_idx in sub_opcoes_sidebar:
                     is_active_sub = st.session_state.get("sub_aba_idx", 0) == so_idx
-                    if st.button(so_label, key=f"sidebar_sub_nav_{so_idx}", use_container_width=True, type="primary" if is_active_sub else "secondary"):
+                    if st.button(_rotulo_sidebar(so_label), key=f"sidebar_sub_nav_{so_idx}", use_container_width=True, type="primary" if is_active_sub else "secondary"):
                         st.session_state.opcao_selecionada = "🗎  Cadastro Direto"
                         st.session_state.sub_aba_idx = so_idx
                         st.rerun()
         
         st.markdown("""
-            <div style='margin-top: 3px; background: rgba(197, 160, 89, 0.08); border: 1px solid #C5A059; border-radius: 8px; padding: 8px 10px; margin-bottom: 4px;'>
-                <p style='margin:0; font-weight:700; color:#C5A059; font-size:0.82rem;'>💬 Chat com Mr. Halley</p>
-                <p style='margin:2px 0 0 0; font-size:0.72rem; color:#DDD;'>Estamos online para ajudar!</p>
+            <div style='margin-top: 3px; background: #483A29; border: 1px solid #A88A58; border-radius: 8px; padding: 8px 10px; margin-bottom: 4px;'>
+                <p class='sidebar-chat-title' style='margin:0; font-weight:700; font-size:0.82rem;'>◇ Chat com Mr. Halley</p>
+                <p style='margin:2px 0 0 0; font-size:0.72rem; color:#EDE5D6;'>Estamos online para ajudar!</p>
             </div>
         """, unsafe_allow_html=True)
 
         st.markdown(f"""
             <div style='margin-top: 20px; padding-top: 4px; border-top: 1px solid rgba(197, 160, 89, 0.2);'>
                 <p style='margin: 0 0 25px 0; font-size: 0.8rem; line-height: 1.15;'>
-                    🏢 <b>{emp_id}</b> | 👤 <b>{st.session_state['perfil'].capitalize()}</b> ({usuario_ativo})
+                    <span class="sidebar-meta-icon">▣</span> <b>{emp_id}</b> | <span class="sidebar-meta-icon">♙</span> <b>{st.session_state['perfil'].capitalize()}</b> ({usuario_ativo})
                 </p>
             </div>
         """, unsafe_allow_html=True)
