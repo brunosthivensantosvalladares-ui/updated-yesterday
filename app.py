@@ -3177,7 +3177,7 @@ else:
         st.markdown(f"""
             <div style='text-align: center; margin-top: -1.2rem; padding: 0 0 2px 0;'>
                 <div class='logo-container-circular' style='width: 90px; height: 90px;'>
-                    <img src='{_logo_lateral()}' class='logo-img-crop' alt='Updated Yesterday'>
+                    <img src='{_logo_lateral()}' class='logo-img-crop' style='filter: saturate(0.62) sepia(0.18) brightness(0.94) contrast(0.96);' alt='Updated Yesterday'>
                 </div>
                 <p class='brand-title-gold'>UPDATED YESTERDAY</p>
                 <p style='color: #E6DFD3; font-size: 0.75rem; margin: 2px 0 20px 0; text-align: center;'>{SLOGAN}</p>
